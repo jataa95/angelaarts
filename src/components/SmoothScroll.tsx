@@ -14,7 +14,7 @@ export function SmoothScroll() {
     const lenis = new Lenis({ duration: 1.15, anchors: { offset: -40 }, autoRaf: true });
     const html = document.documentElement;
     const sync = () => {
-      if (html.classList.contains("menu-open")) lenis.stop();
+      if (html.classList.contains("menu-open") || html.classList.contains("preloading")) lenis.stop();
       else lenis.start();
     };
     sync();
